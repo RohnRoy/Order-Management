@@ -1,0 +1,14 @@
+.env
+./venv
+backend/venv/
+__pycache__/
+*.pyc
+backend/orders.db
+
+node_modules/
+frontend/dist/
+frontend/.env
+
+.DS_Store
+.vscode/
+.idea/
