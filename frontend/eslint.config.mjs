@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // fetch-on-mount and websocket-message-driven state updates are legitimate uses of
+      // setState inside an effect (subscribing to an external data source) - this rule
+      // flags them anyway, so it's a warning here instead of a build-breaking error
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

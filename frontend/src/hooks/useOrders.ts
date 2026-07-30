@@ -50,7 +50,9 @@ export function useOrders() {
 
   const createOrder = useCallback(async (data: OrderCreate) => {
     const res = await api.post<ApiSuccess<Order>>("/orders", data);
-    setOrders((prev) => [res.data.data, ...prev]);
+    setOrders((prev) =>
+      prev.some((o) => o.id === res.data.data.id) ? prev : [res.data.data, ...prev]
+    );
     setMessage(res.data.message);
   }, []);
 
