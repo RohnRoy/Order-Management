@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     JWT_EXPIRY_MINUTES: int = 30
     EXCHANGE_RATE_API_URL: str = "https://open.er-api.com/v6/latest/INR"
 
+    # set this to the deployed frontend URL (e.g. Vercel) in production, leave unset for local dev
+    FRONTEND_URL: str | None = None
+
     # single hardcoded admin for now, swap for a users table if we ever need more than one login
     # default hash below is for "admin123" - only fine because it's a local dev default, override in .env for anything real
     ADMIN_USERNAME: str = "admin"

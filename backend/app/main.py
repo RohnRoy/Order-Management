@@ -1,12 +1,20 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import settings
 from app.database import engine
 from app.exceptions import register_exception_handlers
 from app.routes import auth, orders, websocket
 from app.schemas import Envelope
+
+logging.basicConfig(level=logging.INFO)
+
+allow_origins = ["http://localhost:5173", "http://localhost:3000"]
+if settings.FRONTEND_URL:
+    allow_origins.append(settings.FRONTEND_URL)
 
 
 @asynccontextmanager
@@ -19,7 +27,7 @@ app = FastAPI(title="Order Dashboard API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

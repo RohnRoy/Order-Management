@@ -15,6 +15,14 @@ async def list_orders(db: AsyncSession = Depends(get_db)):
     return Envelope(message="Orders retrieved.", data=orders)
 
 
+@router.get("/{order_id}", response_model=Envelope[OrderOut])
+async def get_order(order_id: int, db: AsyncSession = Depends(get_db)):
+    order = await order_service.get_order_detail(db, order_id)
+    if order is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="order not found")
+    return Envelope(message="Order retrieved.", data=order)
+
+
 @router.post("", response_model=Envelope[OrderOut], status_code=status.HTTP_201_CREATED)
 async def create_order(payload: OrderCreate, db: AsyncSession = Depends(get_db)):
     order = await order_service.create_order(db, payload)
