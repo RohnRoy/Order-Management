@@ -3,9 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-# fallback when a raised HTTPException doesn't carry its own error code -
-# covers framework-raised ones too, e.g. OAuth2PasswordBearer's "Not authenticated"
-_CODE_BY_STATUS = {
+CODE_BY_STATUS = {
     status.HTTP_400_BAD_REQUEST: "BAD_REQUEST",
     status.HTTP_401_UNAUTHORIZED: "UNAUTHORIZED",
     status.HTTP_403_FORBIDDEN: "FORBIDDEN",
@@ -16,7 +14,7 @@ _CODE_BY_STATUS = {
 
 
 def _error_response(status_code: int, message: str, description: str | None = None) -> JSONResponse:
-    code = _CODE_BY_STATUS.get(status_code, "ERROR")
+    code = CODE_BY_STATUS.get(status_code, "ERROR")
     return JSONResponse(
         status_code=status_code,
         content={

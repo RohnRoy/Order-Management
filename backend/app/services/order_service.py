@@ -13,8 +13,6 @@ logger = logging.getLogger(__name__)
 
 
 async def _to_out(order: Order, rate: float) -> OrderOut:
-    # order.amount is a Decimal (Numeric column), rate comes back as a float from the API -
-    # can't multiply those directly, so cast the rate through str() to keep it exact
     amount_inr = order.amount * Decimal(str(rate))
     return OrderOut(
         id=order.id,

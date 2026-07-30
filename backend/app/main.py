@@ -11,6 +11,7 @@ from app.routes import auth, orders, websocket
 from app.schemas import Envelope
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 allow_origins = ["http://localhost:5173", "http://localhost:3000"]
 if settings.FRONTEND_URL:

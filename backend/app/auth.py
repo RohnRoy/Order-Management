@@ -7,9 +7,6 @@ from jose import JWTError, jwt
 
 from app.config import settings
 
-# plain bearer, not OAuth2PasswordBearer - our /auth/login takes JSON and wraps replies
-# in the response envelope, which doesn't match the OAuth2 token-endpoint contract Swagger's
-# password-flow Authorize dialog expects. This way /docs just asks for a token to paste in.
 bearer_scheme = HTTPBearer(auto_error=False)
 
 

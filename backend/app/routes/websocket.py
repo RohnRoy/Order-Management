@@ -26,7 +26,6 @@ async def orders_ws(ws: WebSocket, token: str | None = None):
     await manager.connect(ws)
     try:
         while True:
-            # dashboard just listens, nothing to read - this only exists to notice disconnects
             await ws.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(ws)
